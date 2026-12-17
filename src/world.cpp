@@ -1,0 +1,13 @@
+#include "zurvan/world.hpp"
+
+namespace zurvan {
+    Entity World::spawn() {
+        auto const index = entity_index_counter.fetch_add(1);
+        return Entity(index);
+    }
+
+    template<Command T>
+    void World::push_command(T command) {
+        commands.push(command);
+    }
+}
