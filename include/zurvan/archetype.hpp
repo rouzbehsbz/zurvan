@@ -1,14 +1,16 @@
 #pragma once
 
+#include <bitset>
 #include <memory>
 #include <optional>
 #include <typeindex>
 #include <vector>
 #include "entity.hpp"
 #include "column.hpp"
-#include "mask.hpp"
 
 namespace zurvan {
+    using Mask = std::bitset<256>;
+
     class Archetype {
     private:
         Mask mask;

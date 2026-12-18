@@ -27,7 +27,7 @@ namespace zurvan {
     }
 
     template<typename T>
-    std::optional<T &> Column<T>::get(std::size_t row) {
+    std::optional<T&> Column<T>::get(std::size_t row) {
         if (row >= data.size()) {
             return std::nullopt;
         }
