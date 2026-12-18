@@ -6,7 +6,7 @@ namespace zurvan {
         return Entity(index);
     }
 
-    template<Command T>
+    template <typename T> requires std::derived_from<T, IColumn>
     void World::push_command(T command) {
         commands.push(command);
     }

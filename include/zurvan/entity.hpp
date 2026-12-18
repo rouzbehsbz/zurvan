@@ -9,7 +9,7 @@ namespace zurvan {
 
     public:
         explicit Entity(std::uint32_t index);
-        Entity(const Entity& other);
+        Entity(const Entity& other) = default;
 
         [[nodiscard]] std::uint32_t get_index() const;
     };

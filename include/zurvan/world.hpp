@@ -4,6 +4,7 @@
 #include <cstdint>
 
 #include "allocator.hpp"
+#include "archetype.hpp"
 #include "command.hpp"
 #include "entity.hpp"
 
@@ -17,7 +18,7 @@ namespace zurvan {
     public:
         Entity spawn();
 
-        template <Command T>
+        template <typename T> requires std::derived_from<T, IColumn>
         void push_command(T command);
     };
 }

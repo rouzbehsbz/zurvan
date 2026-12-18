@@ -2,6 +2,7 @@
 
 #include <concepts>
 #include <functional>
+#include <memory>
 #include <mutex>
 #include <vector>
 #include "entity.hpp"
@@ -9,47 +10,46 @@
 namespace zurvan {
     class World;
 
+    class ICommand {
+    public:
+        virtual ~ICommand() = default;
+        virtual void execute(World& world) = 0;
+    };
+
     template<typename T>
-    class SetComponentCommand {
+    class SetComponentCommand: public ICommand {
     public:
         Entity entity;
         T component;
 
         SetComponentCommand(const Entity &entity, T component);
-        void execute(World& world);
+        void execute(World& world) override;
     };
 
     template<typename T>
-    class DeleteComponentCommand {
+    class DeleteComponentCommand: public ICommand {
     public:
         Entity entity;
 
-        DeleteComponentCommand(const Entity &entity);
-        void execute(World& world);
+        explicit DeleteComponentCommand(const Entity &entity);
+        void execute(World& world) override;
     };
 
-    class DespawnCommand {
+    class DespawnCommand: public ICommand {
     public:
         Entity entity;
 
         explicit DespawnCommand(Entity entity);
-        void execute(World& world);
-    };
-
-    template <typename T>
-    concept Command = requires(T& c, World& world) {
-        { c.execute(world) } -> std::same_as<void>;
+        void execute(World& world) override;
     };
 
     class Commands {
     private:
-        using Action = std::function<void(World&)>;
-
-        std::vector<Action> pending;
+        std::vector<std::unique_ptr<ICommand>> pending;
         std::mutex mu;
 
     public:
-        template<Command T>
+        template<typename T> requires std::derived_from<T, ICommand>
         void push(T command);
 
         void apply(World& world);
