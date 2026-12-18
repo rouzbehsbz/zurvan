@@ -17,7 +17,7 @@ namespace zurvan {
 
         std::vector<Entity> entities;
         std::vector<std::unique_ptr<IColumn>> columns;
-        std::unordered_map<std::type_index, std::size_t> component_indexes;
+        std::unordered_map<std::size_t, std::size_t> component_indexes;
 
     public:
         std::size_t add_entity(const Entity &entity);

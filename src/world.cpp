@@ -2,7 +2,7 @@
 
 namespace zurvan {
     Entity World::spawn() {
-        auto const index = entity_index_counter.fetch_add(1);
+        auto const index = entity_index_counter.fetch_add(1, std::memory_order_relaxed);
         return Entity(index);
     }
 

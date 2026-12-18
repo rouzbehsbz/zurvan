@@ -1,5 +1,7 @@
 #include "zurvan/archetype.hpp"
 
+#include "zurvan/component.hpp"
+
 namespace zurvan {
     std::size_t Archetype::add_entity(const Entity &entity) {
         const auto row = entities.size();
@@ -42,7 +44,7 @@ namespace zurvan {
 
     template<typename T>
     std::optional<Column<T> &> Archetype::get_column() {
-        const auto index = component_indexes.at(typeid(T));
+        const auto index = component_indexes.at(get_component_id<T>());
         auto& column = dynamic_cast<Column<T>&>(*columns[index]);
 
         return column;
