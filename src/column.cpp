@@ -1,7 +1,5 @@
 #include "zurvan/column.hpp"
 
-#include <optional>
-
 namespace zurvan {
     template<typename T>
     void Column<T>::set(std::size_t row, T value) {
@@ -27,11 +25,17 @@ namespace zurvan {
     }
 
     template<typename T>
-    std::optional<T&> Column<T>::get(std::size_t row) {
+    T* Column<T>::get(std::size_t row) {
         if (row >= data.size()) {
-            return std::nullopt;
+            return nullptr;
         }
 
         return data.at(row);
+    }
+
+    template<typename T>
+    void Column<T>::copy(std::size_t source_row, std::size_t target_row, IColumn &target) {
+        auto& target_column = dynamic_cast<Column<T>&>(target);
+        target_column.data.at(target_row) = std::move(data.at(source_row));
     }
 }

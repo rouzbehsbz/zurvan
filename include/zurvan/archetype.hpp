@@ -3,14 +3,12 @@
 #include <bitset>
 #include <memory>
 #include <optional>
-#include <typeindex>
 #include <vector>
 #include "entity.hpp"
 #include "column.hpp"
+#include "mask.hpp"
 
 namespace zurvan {
-    using Mask = std::bitset<256>;
-
     class Archetype {
     private:
         Mask mask;
@@ -20,13 +18,16 @@ namespace zurvan {
         std::unordered_map<std::size_t, std::size_t> component_indexes;
 
     public:
+        [[nodiscard]]
         std::size_t add_entity(const Entity &entity);
-        std::optional<Entity> remove_entity_at_row(std::size_t row);
+        std::optional<Entity> delete_entity(std::size_t row);
+
+        template <typename... T>
+        void add_components(std::size_t row, T&&... components);
+
+        void copy_components(std::size_t source_row, std::size_t target_row, Archetype& target);
 
         template <typename T>
-        void add_component(std::size_t row, T component);
-
-        template <typename T>
-        std::optional<Column<T>&> get_column();
+        Column<T>& get_column();
     };
 }

@@ -1,6 +1,5 @@
 #pragma once
 
-#include <cstdint>
 #include <vector>
 
 namespace zurvan {
@@ -9,6 +8,7 @@ namespace zurvan {
         virtual ~IColumn() = default;
         virtual void resize(std::size_t size) = 0;
         virtual void remove(std::size_t row) = 0;
+        virtual void copy(std::size_t source_row, std::size_t target_row, IColumn& target) = 0;
     };
 
     template <typename T>
@@ -18,9 +18,10 @@ namespace zurvan {
 
     public:
         void set(std::size_t row, T value);
-        std::optional<T&> get(std::size_t row);
+        T* get(std::size_t row);
 
         void resize(std::size_t size) override;
         void remove(std::size_t row) override;
+        void copy(std::size_t source_row, std::size_t target_row, IColumn& target) override;
     };
 }

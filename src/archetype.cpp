@@ -14,7 +14,7 @@ namespace zurvan {
         return row;
     }
 
-    std::optional<Entity> Archetype::remove_entity_at_row(const std::size_t row) {
+    std::optional<Entity> Archetype::delete_entity(const std::size_t row) {
         std::optional<Entity> swapped_entity;
 
         if (row >= entities.size() || entities.empty()) {
@@ -35,15 +35,24 @@ namespace zurvan {
         return swapped_entity;
     }
 
-    template<typename T>
-    void Archetype::add_component(std::size_t row, T component) {
-        auto& column = get_column<T>();
+    template<typename... T>
+    void Archetype::add_components(std::size_t row, T&&... components) {
+        (get_column<T>().set(row, std::move(components)), ...);
+    }
 
-        column.set(row, std::move(component));
+    void Archetype::copy_components(const std::size_t source_row, const std::size_t target_row, Archetype &target) {
+        for (const auto& [id, index] : component_indexes) {
+            auto it = target.component_indexes.find(id);
+            if (it == target.component_indexes.end()) {
+                continue;
+            }
+
+            columns[index]->copy(source_row,target_row,*target.columns[it->second]);
+        }
     }
 
     template<typename T>
-    std::optional<Column<T> &> Archetype::get_column() {
+    Column<T>& Archetype::get_column() {
         const auto index = component_indexes.at(get_component_id<T>());
         auto& column = dynamic_cast<Column<T>&>(*columns[index]);
 

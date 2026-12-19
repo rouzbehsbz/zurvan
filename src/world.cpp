@@ -7,7 +7,12 @@ namespace zurvan {
     }
 
     template <typename T> requires std::derived_from<T, IColumn>
-    void World::push_command(T command) {
+    void World::push_command(T& command) {
         commands.push(command);
+    }
+
+    template<typename T>
+    void World::push_event(T& event) {
+        events.push(event);
     }
 }

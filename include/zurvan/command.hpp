@@ -16,22 +16,22 @@ namespace zurvan {
         virtual void execute(World& world) = 0;
     };
 
-    template<typename T>
-    class SetComponentCommand: public ICommand {
+    template<typename... T>
+    class SetComponentsCommand: public ICommand {
     public:
         Entity entity;
-        T component;
+        std::tuple<T...> components;
 
-        SetComponentCommand(const Entity &entity, T component);
+        explicit SetComponentsCommand(const Entity &entity, T... components);
         void execute(World& world) override;
     };
 
-    template<typename T>
-    class DeleteComponentCommand: public ICommand {
+    template<typename... T>
+    class DeleteComponentsCommand: public ICommand {
     public:
         Entity entity;
 
-        explicit DeleteComponentCommand(const Entity &entity);
+        explicit DeleteComponentsCommand(const Entity &entity);
         void execute(World& world) override;
     };
 
@@ -39,7 +39,7 @@ namespace zurvan {
     public:
         Entity entity;
 
-        explicit DespawnCommand(Entity entity);
+        explicit DespawnCommand(const Entity& entity);
         void execute(World& world) override;
     };
 

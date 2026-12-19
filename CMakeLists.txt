@@ -5,9 +5,14 @@ project(zurvan LANGUAGES CXX)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_library(zurvan STATIC
-    src/world.cpp
-    src/entity.cpp
+    src/allocator.cpp
+    src/archetype.cpp
+    src/column.cpp
     src/command.cpp
+    src/component.cpp
+    src/entity.cpp
+    src/event.cpp
+    src/world.cpp
 )
 
 target_compile_features(zurvan PUBLIC cxx_std_23)

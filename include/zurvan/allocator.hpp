@@ -15,11 +15,13 @@ namespace zurvan {
         std::unordered_map<Entity, Location> locations;
 
     public:
-        template <typename T>
-        void add_component(Entity entity, T component);
+        Archetype& get_archetype(const Mask& mask);
 
-        template<typename T>
-        void delete_component(Entity entity);
+        template <typename... T>
+        void add_components(Entity entity, T&&... components);
+
+        template<typename... T>
+        void delete_components(Entity entity);
 
         void delete_entity(Entity entity);
     };
