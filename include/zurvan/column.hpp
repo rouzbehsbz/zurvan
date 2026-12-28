@@ -1,5 +1,6 @@
 #pragma once
 
+#include <span>
 #include <vector>
 
 namespace zurvan {
@@ -23,5 +24,6 @@ namespace zurvan {
         void resize(std::size_t size) override;
         void remove(std::size_t row) override;
         void copy(std::size_t source_row, std::size_t target_row, IColumn& target) override;
+        std::span<T> view();
     };
 }

@@ -38,4 +38,9 @@ namespace zurvan {
         auto& target_column = dynamic_cast<Column<T>&>(target);
         target_column.data.at(target_row) = std::move(data.at(source_row));
     }
+
+    template<typename T>
+    std::span<T> Column<T>::view() {
+        return data;
+    }
 }

@@ -29,5 +29,14 @@ namespace zurvan {
 
         template <typename T>
         Column<T>& get_column();
+
+        template <typename T>
+        T* get_component(std::size_t row);
+
+        template <typename... T>
+        std::tuple<T*...> get_components(std::size_t row);
+
+        template <typename... T, typename F>
+        void query(F&& callback);
     };
 }

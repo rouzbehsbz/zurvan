@@ -1,5 +1,7 @@
 #include "zurvan/archetype.hpp"
 
+#include <span>
+
 #include "zurvan/component.hpp"
 
 namespace zurvan {
@@ -57,5 +59,33 @@ namespace zurvan {
         auto& column = dynamic_cast<Column<T>&>(*columns[index]);
 
         return column;
+    }
+
+    template<typename T>
+    T *Archetype::get_component(std::size_t row) {
+        const auto it = component_indexes.find(get_components<T>());
+        if (it == component_indexes.end()) {
+            return nullptr;
+        }
+
+        auto& column = dynamic_cast<Column<T>>(*columns[it->second]);
+
+        return column.get(row);
+    }
+
+    template<typename... T>
+    std::tuple<T *...> Archetype::get_components(const std::size_t row) {
+        return {
+            get_component<T>()...
+        };
+    }
+
+    template<typename... T, typename F>
+    void Archetype::query(F &&callback) {
+        if (entities.empty()) {
+            return;
+        }
+
+        callback(std::span<const Entity>{entities}, get_column<T>().view()...);
     }
 }

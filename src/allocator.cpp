@@ -87,7 +87,7 @@ namespace zurvan {
             return;
         }
 
-        auto& [mask, row] = it->second;
+        const auto& [mask, row] = it->second;
         auto& archetype = get_archetype(mask);
 
         if (const auto swapped = archetype.delete_entity(row)) {
@@ -95,5 +95,31 @@ namespace zurvan {
         }
 
         locations.erase(it);
+    }
+
+    template<typename... T>
+    std::tuple<T *...> Allocator::get_components(const Entity entity) {
+        const auto it = locations.find(entity);
+
+        if (it == locations.end()) {
+            return {};
+        }
+
+        const auto& [mask, row] = it->second;
+        auto& archetype = get_archetype(mask);
+
+        return archetype.get_components<T...>(row);
+    }
+
+    template<typename... T, typename F>
+    void Allocator::query(F &&callback) {
+        Mask query_mask;
+        mask_set_components<T...>(query_mask);
+
+        for (const auto& [mask, archetype] : archetypes) {
+            if ((mask & query_mask) == query_mask) {
+                archetype->query<T...>(callback);
+            }
+        }
     }
 }

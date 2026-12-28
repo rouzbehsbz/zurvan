@@ -1,6 +1,6 @@
 #pragma once
-#include <bitset>
 
+#include <bitset>
 #include "component.hpp"
 
 namespace zurvan {

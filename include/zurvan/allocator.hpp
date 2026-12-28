@@ -24,5 +24,12 @@ namespace zurvan {
         void delete_components(Entity entity);
 
         void delete_entity(Entity entity);
+
+        template<typename... T>
+        [[nodiscard]]
+        std::tuple<T*...> get_components(Entity entity);
+
+        template <typename... T, typename F>
+        void query(F&& callback);
     };
 }
